@@ -1,0 +1,61 @@
+function toggleInputs() {
+    const type = document.getElementById('type').value;
+    
+    document.querySelectorAll('.qr-input-group').forEach(group => {
+        group.classList.add('d-none');
+    });
+
+    document.getElementById('group' + type).classList.remove('d-none');
+}
+
+function generateQR() {
+    const type = document.getElementById('type').value;
+    let finalContent = "";
+
+    if (type === "URL") {
+        finalContent = document.getElementById('inputUrl').value;
+    } else if (type === "TEXT") {
+        finalContent = document.getElementById('inputText').value;
+    } else if (type === "EMAIL") {
+        const to = document.getElementById('emailTo').value;
+        const sub = document.getElementById('emailSub').value;
+        const msg = document.getElementById('emailMsg').value;
+        finalContent = `mailto:${to}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(msg)}`;
+    } else if (type === "WHATSAPP") {
+        const num = document.getElementById('waNumber').value;
+        const msg = document.getElementById('waMsg').value;
+        finalContent = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+    } else if (type === "PAYMENT") {
+        const payTo = document.getElementById('payTo').value;
+        const amt = document.getElementById('payAmount').value;
+        finalContent = `PAYMENT_ID:${payTo}|AMOUNT:${amt}`;
+    }
+
+    if (!finalContent) {
+        alert("Harap isi konten terlebih dahulu!");
+        return;
+    }
+
+    document.getElementById("qrcode").innerHTML = "";
+
+    new QRCode(document.getElementById("qrcode"), {
+        text: finalContent,
+        width: 256,
+        height: 256,
+        colorDark : "#000000",
+        colorLight : "#ffffff",
+        correctLevel : QRCode.CorrectLevel.H
+    });
+}
+
+function downloadQR() {
+    const img = document.querySelector("#qrcode img");
+    if (img) {
+        const link = document.createElement("a");
+        link.href = img.src;
+        link.download = "qrcode.png";
+        link.click();
+    } else {
+        alert("Generate QR dulu baru bisa di-download!");
+    }
+}
