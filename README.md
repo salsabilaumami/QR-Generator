@@ -58,7 +58,7 @@ QR Generator Web Application
 | JavaScript | Main Logic |
 | React.js | Interactive Widget |
 | Vue.js | Countdown Timer |
-| PHP Native | Localhost Support |
+| PHP | Localhost Support |
 | QRCode.js | QR Generation |
 
 ---
@@ -83,18 +83,14 @@ qr-generator/
 ⚙️ Installation
 1. Clone Repository
 git clone https://github.com/yourusername/qr-generator.git
+
 2. Move Project to Laragon
-
-Place folder into:
-
-C:\laragon\www\
-
+Place folder into:C:\laragon\www\
 Example:C:\laragon\www\qr-generator
+
 3. Start Laragon
+Open Laragon and click: Start All
 
-Open Laragon and click:
-
-Start All
 4. Open Browser:http://localhost/qr-generator
 📱 QR Types Supported
 🌐 URL
