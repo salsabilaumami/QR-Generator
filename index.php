@@ -4,9 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QR Generator App</title>
-
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
 <body>
 
@@ -90,7 +94,6 @@
                                 </div>
 
                                 <div id="groupTEXT" class="qr-input-group d-none">
-
                                     <label class="form-label">
                                         Message Text
                                     </label>
@@ -99,11 +102,9 @@
                                         class="form-control"
                                         rows="4"
                                         placeholder="Ketik pesan Anda..."></textarea>
-
                                 </div>
 
                                 <div id="groupEMAIL" class="qr-input-group d-none">
-
                                     <label class="form-label">
                                         Email Address
                                     </label>
@@ -129,11 +130,9 @@
                                     <textarea id="emailMsg"
                                         class="form-control"
                                         rows="2"></textarea>
-
                                 </div>
 
                                 <div id="groupWHATSAPP" class="qr-input-group d-none">
-
                                     <label class="form-label">
                                         Nomor WhatsApp (Gunakan 62)
                                     </label>
@@ -150,11 +149,9 @@
                                     <textarea id="waMsg"
                                         class="form-control"
                                         rows="2"></textarea>
-
                                 </div>
 
                                 <div id="groupPAYMENT" class="qr-input-group d-none">
-
                                     <label class="form-label">
                                         Penerima / ID
                                     </label>
@@ -172,7 +169,6 @@
                                         id="payAmount"
                                         class="form-control"
                                         placeholder="50000">
-
                                 </div>
 
                             </div>
@@ -186,28 +182,15 @@
                             </form>
 
                             <div class="mt-4">
-
                                 <button class="btn btn-primary w-100 mb-2 py-2 fw-bold"
                                     onclick="generateQR()">
-
                                     ✨ Generate QR
-
-                                </button>
-
-                                <button class="btn btn-success w-100 mb-2 py-2 fw-bold"
-                                    onclick="saveQRForm()">
-
-                                    💾 Simpan QR
-
                                 </button>
 
                                 <button class="btn btn-dark w-100 py-2"
                                     onclick="downloadQR()">
-
                                     ⬇️ Download QR Code
-
                                 </button>
-
                             </div>
 
                         </div>
@@ -249,43 +232,33 @@
 
 </div>
 
-<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-
 <script src="assets/js/qrcode.min.js"></script>
 <script src="assets/js/script.js"></script>
+
 <script type="text/babel" src="assets/js/react-widget.js"></script>
 <script src="assets/js/vue-app.js"></script>
 
 <script>
-
 let time = 600;
 
 function updateCountdown() {
-
     let minutes = Math.floor(time / 60);
     let seconds = time % 60;
 
     minutes = minutes < 10 ? "0" + minutes : minutes;
     seconds = seconds < 10 ? "0" + seconds : seconds;
 
-    document.getElementById("countdown").innerHTML =
-        `${minutes}:${seconds}`;
+    document.getElementById("countdown").innerHTML = `${minutes}:${seconds}`;
 
     if (time > 0) {
         time--;
     } else {
-        document.getElementById("countdown").innerHTML =
-            "EXPIRED";
+        document.getElementById("countdown").innerHTML = "EXPIRED";
     }
 }
 
 setInterval(updateCountdown, 1000);
-
 updateCountdown();
-
 </script>
 
 </body>
