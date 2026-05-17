@@ -177,19 +177,35 @@
 
                             </div>
 
+                            <!-- FORM HIDDEN UNTUK SIMPAN KE DATABASE -->
+                            <form method="POST" action="save.php" style="display:none;" id="saveForm">
+                                <input type="hidden" name="type" id="formType">
+                                <input type="hidden" name="final_string" id="formFinal">
+                                <input type="hidden" name="subject" id="formSubject">
+                                <input type="hidden" name="wa_number" id="formWa">
+                                <input type="hidden" name="amount" id="formAmount">
+                            </form>
+
                             <div class="mt-4">
 
                                 <button class="btn btn-primary w-100 mb-2 py-2 fw-bold"
                                     onclick="generateQR()">
 
-                                    Generate QR
+                                    ✨ Generate QR
+
+                                </button>
+
+                                <button class="btn btn-success w-100 mb-2 py-2 fw-bold"
+                                    onclick="saveQRForm()">
+
+                                    💾 Simpan QR
 
                                 </button>
 
                                 <button class="btn btn-dark w-100 py-2"
                                     onclick="downloadQR()">
 
-                                    Download QR Code
+                                    ⬇️ Download QR Code
 
                                 </button>
 
