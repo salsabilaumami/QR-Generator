@@ -47,21 +47,18 @@ function generateQR() {
         correctLevel : QRCode.CorrectLevel.H
     });
 
-    // Otomatis simpan ke database setelah QR berhasil di-generate
     setTimeout(() => {
         saveQRToDB(type, finalContent);
     }, 500);
 }
 
 function saveQRToDB(type, finalContent) {
-    // Set nilai ke form hidden
     document.getElementById('formType').value = type;
     document.getElementById('formFinal').value = finalContent;
     document.getElementById('formSubject').value = document.getElementById('emailSub')?.value || '';
     document.getElementById('formWa').value = document.getElementById('waNumber')?.value || '';
     document.getElementById('formAmount').value = document.getElementById('payAmount')?.value || 0;
 
-    // Submit form ke save.php
     document.getElementById('saveForm').submit();
 }
 
