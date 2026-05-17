@@ -176,8 +176,7 @@
                                 </div>
 
                             </div>
-
-                            <!-- FORM HIDDEN UNTUK SIMPAN KE DATABASE -->
+                            
                             <form method="POST" action="save.php" style="display:none;" id="saveForm">
                                 <input type="hidden" name="type" id="formType">
                                 <input type="hidden" name="final_string" id="formFinal">
