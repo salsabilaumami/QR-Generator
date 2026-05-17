@@ -47,66 +47,32 @@ function generateQR() {
         correctLevel : QRCode.CorrectLevel.H
     });
 
+    if (window.addToQRHistory) {
+        window.addToQRHistory(type, finalContent);
+    }
+
     setTimeout(() => {
         saveQRToDB(type, finalContent);
     }, 500);
 }
 
 function saveQRToDB(type, finalContent) {
-    document.getElementById('formType').value = type;
-    document.getElementById('formFinal').value = finalContent;
-    document.getElementById('formSubject').value = document.getElementById('emailSub')?.value || '';
-    document.getElementById('formWa').value = document.getElementById('waNumber')?.value || '';
-    document.getElementById('formAmount').value = document.getElementById('payAmount')?.value || 0;
+    const formData = new FormData();
+    formData.append('type', type);
+    formData.append('final_string', finalContent);
+    formData.append('subject', document.getElementById('emailSub')?.value || '');
+    formData.append('wa_number', document.getElementById('waNumber')?.value || '');
+    formData.append('amount', document.getElementById('payAmount')?.value || 0);
 
-    document.getElementById('saveForm').submit();
-}
-
-function downloadQR() {
-    const img = document.querySelector("#qrcode img");
-    if (img) {
-        const link = document.createElement("a");
-        link.href = img.src;
-        link.download = "qrcode.png";
-        link.click();
-    } else {
-        alert("Generate QR dulu baru bisa di-download!");
-    }
-}
-
-function saveQRForm() {
-    const type = document.getElementById('type').value;
-    let finalContent = "";
-
-    if (type === "URL") {
-        finalContent = document.getElementById('inputUrl').value;
-    } else if (type === "TEXT") {
-        finalContent = document.getElementById('inputText').value;
-    } else if (type === "EMAIL") {
-        const to = document.getElementById('emailTo').value;
-        const sub = document.getElementById('emailSub').value;
-        const msg = document.getElementById('emailMsg').value;
-        finalContent = `mailto:${to}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(msg)}`;
-    } else if (type === "WHATSAPP") {
-        const num = document.getElementById('waNumber').value;
-        const msg = document.getElementById('waMsg').value;
-        finalContent = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
-    } else if (type === "PAYMENT") {
-        const payTo = document.getElementById('payTo').value;
-        const amt = document.getElementById('payAmount').value;
-        finalContent = `PAYMENT_ID:${payTo}|AMOUNT:${amt}`;
-    }
-
-    if (!finalContent) {
-        alert("⚠️ Harap generate QR terlebih dahulu!");
-        return;
-    }
-
-    document.getElementById('formType').value = type;
-    document.getElementById('formFinal').value = finalContent;
-    document.getElementById('formSubject').value = document.getElementById('emailSub')?.value || '';
-    document.getElementById('formWa').value = document.getElementById('waNumber')?.value || '';
-    document.getElementById('formAmount').value = document.getElementById('payAmount')?.value || 0;
-
-    document.getElementById('saveForm').submit();
+    fetch('save.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.text())
+    .then(data => {
+        console.log('Data berhasil disimpan ke DB:', data);
+    })
+    .catch(error => {
+        console.error('Gagal menyimpan ke DB:', error);
+    });
 }
